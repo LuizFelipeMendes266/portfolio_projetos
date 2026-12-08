@@ -77,7 +77,7 @@ Uma string simples é usada igual nos dois idiomas. Campos com `null` não apare
 
 ### Currículo em PDF
 
-Hoje o botão "Currículo" leva ao LinkedIn. Para usar um PDF:
+O botão de currículo baixa `assets/files/luiz-felipe-mendes-resume.pdf`. Para trocar o arquivo, substitua o PDF mantendo o mesmo nome. Para usar outro arquivo:
 
 1. Coloque o arquivo em `assets/files/`, por exemplo `assets/files/luiz-mendes-resume.pdf`.
 2. Em `data/profile.js`, defina `links.resume: 'assets/files/luiz-mendes-resume.pdf'`.

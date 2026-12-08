@@ -35,8 +35,8 @@ export const profile = {
 
   // Disponibilidade / cargo atual (aparece no hero)
   status: {
-    pt: 'Data Scientist na GAVB Consulting, atendendo a ENGIE Brasil',
-    en: 'Data Scientist at GAVB Consulting, serving ENGIE Brasil',
+    pt: 'Data Scientist na Mouts IT Consulting, atendendo a ENGIE Brasil',
+    en: 'Data Scientist at Mouts IT Consulting, serving ENGIE Brasil',
   },
 
   // Seção "Sobre"

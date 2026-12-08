@@ -1,5 +1,7 @@
 /**
  * Internacionalização simples (PT/EN).
+ * Ordem de escolha do idioma: ?lang= na URL, escolha salva no botão PT/EN,
+ * e por fim site.defaultLang.
  * Qualquer texto do site pode ser uma string ou um objeto { pt, en }.
  */
 import { site } from '../data/site.js';
@@ -14,9 +16,7 @@ function detect() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (site.languages.includes(saved)) return saved;
   } catch { /* storage indisponível */ }
-  const nav = (navigator.language || '').toLowerCase();
-  if (nav.startsWith('pt')) return 'pt';
-  if (nav) return 'en';
+  // Sem escolha salva: sempre abre no idioma padrão (site.defaultLang)
   return site.defaultLang;
 }
 

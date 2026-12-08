@@ -5,7 +5,7 @@
  */
 export const site = {
   url: 'https://luizfelipemendes266.github.io/portfolio_projetos/',
-  defaultLang: 'pt', // usado quando o navegador não indica preferência
+  defaultLang: 'en', // idioma ao abrir o site (quando o visitante ainda não escolheu)
   languages: ['pt', 'en'],
 
   // true = mostra no site os campos ainda não preenchidos (null), útil ao editar.

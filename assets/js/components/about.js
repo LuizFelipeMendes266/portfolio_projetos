@@ -22,7 +22,7 @@ export function renderAbout() {
     <div class="about-grid">
       <div class="about-media reveal">
         <div class="portrait">
-          <img src="${esc(profile.photo)}" alt="${esc(profile.name)}" width="456" height="456" loading="lazy" decoding="async">
+          <img src="${esc(profile.photo)}" alt="${esc(profile.name)}" width="336" height="336" loading="lazy" decoding="async">
         </div>
         <div class="about-langs">
           <span class="eyebrow-sm">${esc(ui('languages'))}</span>

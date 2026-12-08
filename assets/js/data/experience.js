@@ -7,7 +7,7 @@
  */
 export const experience = [
   {
-    company: 'GAVB Consulting',
+    company: 'Mouts IT Consulting',
     client: 'ENGIE Brasil',
     role: { pt: 'Cientista de Dados', en: 'Data Scientist' },
     start: '2025-02',

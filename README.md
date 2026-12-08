@@ -2,7 +2,7 @@
 
 Site pessoal de Luiz Felipe Mendes, com apresentação, habilidades, experiência profissional e projetos de Ciência de Dados.
 
-<!-- TODO: adicionar o link do site publicado (GitHub Pages), por exemplo https://luizfelipemendes266.github.io/portfolio_projetos/ -->
+🔗 **Site:** https://luizfelipemendes266.github.io/portfolio_projetos/
 
 ## Projetos em destaque
 

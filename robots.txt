@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luizfelipemendes266.github.io/portfolio_projetos/sitemap.xml

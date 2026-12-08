@@ -1,262 +1,160 @@
-/*
-	Editorial by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-*/
-
-(function($) {
-
-	var	$window = $(window),
-		$head = $('head'),
-		$body = $('body');
-
-	// Breakpoints.
-		breakpoints({
-			xlarge:   [ '1281px',  '1680px' ],
-			large:    [ '981px',   '1280px' ],
-			medium:   [ '737px',   '980px'  ],
-			small:    [ '481px',   '736px'  ],
-			xsmall:   [ '361px',   '480px'  ],
-			xxsmall:  [ null,      '360px'  ],
-			'xlarge-to-max':    '(min-width: 1681px)',
-			'small-to-xlarge':  '(min-width: 481px) and (max-width: 1680px)'
-		});
-
-	// Stops animations/transitions until the page has ...
-
-		// ... loaded.
-			$window.on('load', function() {
-				window.setTimeout(function() {
-					$body.removeClass('is-preload');
-				}, 100);
-			});
-
-		// ... stopped resizing.
-			var resizeTimeout;
-
-			$window.on('resize', function() {
-
-				// Mark as resizing.
-					$body.addClass('is-resizing');
-
-				// Unmark after delay.
-					clearTimeout(resizeTimeout);
-
-					resizeTimeout = setTimeout(function() {
-						$body.removeClass('is-resizing');
-					}, 100);
-
-			});
-
-	// Fixes.
-
-		// Object fit images.
-			if (!browser.canUse('object-fit')
-			||	browser.name == 'safari')
-				$('.image.object').each(function() {
-
-					var $this = $(this),
-						$img = $this.children('img');
-
-					// Hide original image.
-						$img.css('opacity', '0');
-
-					// Set background.
-						$this
-							.css('background-image', 'url("' + $img.attr('src') + '")')
-							.css('background-size', $img.css('object-fit') ? $img.css('object-fit') : 'cover')
-							.css('background-position', $img.css('object-position') ? $img.css('object-position') : 'center');
-
-				});
-
-	// Sidebar.
-		var $sidebar = $('#sidebar'),
-			$sidebar_inner = $sidebar.children('.inner');
-
-		// Inactive by default on <= large.
-			breakpoints.on('<=large', function() {
-				$sidebar.addClass('inactive');
-			});
-
-			breakpoints.on('>large', function() {
-				$sidebar.removeClass('inactive');
-			});
-
-		// Hack: Workaround for Chrome/Android scrollbar position bug.
-			if (browser.os == 'android'
-			&&	browser.name == 'chrome')
-				$('<style>#sidebar .inner::-webkit-scrollbar { display: none; }</style>')
-					.appendTo($head);
-
-		// Toggle.
-			$('<a href="#sidebar" class="toggle">Toggle</a>')
-				.appendTo($sidebar)
-				.on('click', function(event) {
-
-					// Prevent default.
-						event.preventDefault();
-						event.stopPropagation();
-
-					// Toggle.
-						$sidebar.toggleClass('inactive');
-
-				});
-
-		// Events.
-
-			// Link clicks.
-				$sidebar.on('click', 'a', function(event) {
-
-					// >large? Bail.
-						if (breakpoints.active('>large'))
-							return;
-
-					// Vars.
-						var $a = $(this),
-							href = $a.attr('href'),
-							target = $a.attr('target');
-
-					// Prevent default.
-						event.preventDefault();
-						event.stopPropagation();
-
-					// Check URL.
-						if (!href || href == '#' || href == '')
-							return;
-
-					// Hide sidebar.
-						$sidebar.addClass('inactive');
-
-					// Redirect to href.
-						setTimeout(function() {
-
-							if (target == '_blank')
-								window.open(href);
-							else
-								window.location.href = href;
-
-						}, 500);
-
-				});
-
-			// Prevent certain events inside the panel from bubbling.
-				$sidebar.on('click touchend touchstart touchmove', function(event) {
-
-					// >large? Bail.
-						if (breakpoints.active('>large'))
-							return;
-
-					// Prevent propagation.
-						event.stopPropagation();
-
-				});
-
-			// Hide panel on body click/tap.
-				$body.on('click touchend', function(event) {
-
-					// >large? Bail.
-						if (breakpoints.active('>large'))
-							return;
-
-					// Deactivate.
-						$sidebar.addClass('inactive');
-
-				});
-
-		// Scroll lock.
-		// Note: If you do anything to change the height of the sidebar's content, be sure to
-		// trigger 'resize.sidebar-lock' on $window so stuff doesn't get out of sync.
-
-			$window.on('load.sidebar-lock', function() {
-
-				var sh, wh, st;
-
-				// Reset scroll position to 0 if it's 1.
-					if ($window.scrollTop() == 1)
-						$window.scrollTop(0);
-
-				$window
-					.on('scroll.sidebar-lock', function() {
-
-						var x, y;
-
-						// <=large? Bail.
-							if (breakpoints.active('<=large')) {
-
-								$sidebar_inner
-									.data('locked', 0)
-									.css('position', '')
-									.css('top', '');
-
-								return;
-
-							}
-
-						// Calculate positions.
-							x = Math.max(sh - wh, 0);
-							y = Math.max(0, $window.scrollTop() - x);
-
-						// Lock/unlock.
-							if ($sidebar_inner.data('locked') == 1) {
-
-								if (y <= 0)
-									$sidebar_inner
-										.data('locked', 0)
-										.css('position', '')
-										.css('top', '');
-								else
-									$sidebar_inner
-										.css('top', -1 * x);
-
-							}
-							else {
-
-								if (y > 0)
-									$sidebar_inner
-										.data('locked', 1)
-										.css('position', 'fixed')
-										.css('top', -1 * x);
-
-							}
-
-					})
-					.on('resize.sidebar-lock', function() {
-
-						// Calculate heights.
-							wh = $window.height();
-							sh = $sidebar_inner.outerHeight() + 30;
-
-						// Trigger scroll.
-							$window.trigger('scroll.sidebar-lock');
-
-					})
-					.trigger('resize.sidebar-lock');
-
-				});
-
-	// Menu.
-		var $menu = $('#menu'),
-			$menu_openers = $menu.children('ul').find('.opener');
-
-		// Openers.
-			$menu_openers.each(function() {
-
-				var $this = $(this);
-
-				$this.on('click', function(event) {
-
-					// Prevent default.
-						event.preventDefault();
-
-					// Toggle.
-						$menu_openers.not($this).removeClass('active');
-						$this.toggleClass('active');
-
-					// Trigger resize (sidebar lock).
-						$window.triggerHandler('resize.sidebar-lock');
-
-				});
-
-			});
-
-})(jQuery);
+/**
+ * Ponto de entrada do site.
+ * Renderiza cada componente no seu contêiner, liga os eventos e cuida
+ * do roteamento por hash (#/projeto/<slug>) e da troca de idioma.
+ */
+import { site } from './data/site.js';
+import { profile } from './data/profile.js';
+import { t, getLang, setLang, ui } from './core/i18n.js';
+import { $, $$ } from './core/dom.js';
+import { renderHeader } from './components/header.js';
+import { renderHero } from './components/hero.js';
+import { renderAbout } from './components/about.js';
+import { renderProjects, applyFilter } from './components/projects.js';
+import { initModal, openCase, closeCase, refreshCase } from './components/projectModal.js';
+import { renderSkills } from './components/skills.js';
+import { renderExperience } from './components/experience.js';
+import { renderEducation } from './components/education.js';
+import { renderContact, renderFooter } from './components/contact.js';
+import { initNeuralCanvas } from './components/neuralCanvas.js';
+import { initReveal } from './components/reveal.js';
+
+let activeFilter = 'all';
+let disposeCanvas = () => {};
+
+// id do contêiner no index.html -> função que gera o HTML
+const VIEWS = {
+  'site-header': renderHeader,
+  hero: renderHero,
+  about: renderAbout,
+  projects: () => renderProjects(activeFilter),
+  skills: renderSkills,
+  experience: renderExperience,
+  education: renderEducation,
+  contact: renderContact,
+  'site-footer': renderFooter,
+};
+
+function updateMeta() {
+  const lang = getLang();
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.title = t(site.meta.title);
+  $('meta[name="description"]')?.setAttribute('content', t(site.meta.description));
+  $('meta[property="og:locale"]')?.setAttribute('content', lang === 'pt' ? 'pt_BR' : 'en_US');
+  $('.skip-link').textContent = ui('skipToContent');
+}
+
+function render() {
+  updateMeta();
+  for (const [id, view] of Object.entries(VIEWS)) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = view();
+  }
+  applyFilter($('#projects'), activeFilter);
+  disposeCanvas();
+  disposeCanvas = initNeuralCanvas($('.hero-canvas'));
+  initReveal();
+  observeSections();
+  refreshCase();
+}
+
+/* ------------------------------------------------------------- navegação */
+let sectionObserver;
+function observeSections() {
+  sectionObserver?.disconnect();
+  const links = new Map($$('[data-nav]').map((a) => [a.dataset.nav, a]));
+  sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(e.target.id)?.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  site.nav.forEach((n) => { const s = document.getElementById(n.id); if (s) sectionObserver.observe(s); });
+}
+
+function toggleMenu(force) {
+  const btn = $('.menu-toggle');
+  if (!btn) return;
+  const open = force ?? btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', String(open));
+  btn.setAttribute('aria-label', open ? ui('closeMenu') : ui('menu'));
+  document.body.classList.toggle('menu-open', open);
+}
+
+/* ---------------------------------------------------------------- rotas */
+function route() {
+  const m = location.hash.match(/^#\/projeto\/([\w-]+)/);
+  if (m) {
+    if (!openCase(m[1])) history.replaceState('', '', '#projects');
+  } else {
+    closeCase();
+  }
+}
+
+/* ---------------------------------------------------------------- eventos */
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action], [data-filter], a[href^="#"]');
+  if (!el) return;
+
+  if (el.dataset.filter) {
+    activeFilter = el.dataset.filter;
+    applyFilter($('#projects'), activeFilter);
+    return;
+  }
+
+  switch (el.dataset.action) {
+    case 'lang':
+      setLang(el.dataset.lang);
+      render();
+      $('.lang-toggle')?.focus();
+      return;
+    case 'menu':
+      toggleMenu();
+      return;
+    case 'copy-email':
+      try {
+        await navigator.clipboard.writeText(el.dataset.email);
+        const fb = $('.copy-feedback');
+        fb.textContent = ui('emailCopied');
+        setTimeout(() => { fb.textContent = ''; }, 2500);
+      } catch { location.href = `mailto:${el.dataset.email}`; }
+      return;
+    default:
+  }
+
+  // Links internos para seções: fecha o menu mobile
+  if (el.matches('a[href^="#"]') && !el.getAttribute('href').startsWith('#/')) toggleMenu(false);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('menu-open')) toggleMenu(false);
+});
+
+// Estilo do cabeçalho ao rolar
+const onScroll = () => document.body.classList.toggle('is-scrolled', window.scrollY > 12);
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('hashchange', route);
+
+/* ------------------------------------------------------------------ init */
+initModal();
+render();
+onScroll();
+route();
+document.documentElement.classList.add('js-ready');
+
+// Dados estruturados (SEO): Person
+const ld = document.createElement('script');
+ld.type = 'application/ld+json';
+ld.textContent = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: 'Data Scientist',
+  url: site.url,
+  image: new URL(profile.photo, site.url).href,
+  sameAs: [profile.links.github, profile.links.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade de São Paulo' },
+  knowsAbout: ['Data Science', 'Machine Learning', 'Anomaly Detection', 'Forecasting', 'MLOps', 'Generative AI', 'LLM', 'RAG'],
+});
+document.head.appendChild(ld);

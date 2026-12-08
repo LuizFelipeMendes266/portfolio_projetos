@@ -91,8 +91,8 @@ export const profile = {
     email: 'mendesdematos858@gmail.com',
     // Currículo: coloque o PDF em assets/files/ e informe o caminho aqui,
     // por exemplo 'assets/files/luiz-mendes-resume.pdf'.
-    // Enquanto for null, o botão "Currículo" abre o LinkedIn.
-    resume: null,
+    // Se for null, o botão "Currículo" abre o LinkedIn.
+    resume: 'assets/files/luiz-felipe-mendes-resume.pdf',
   },
 
   // Seção de contato

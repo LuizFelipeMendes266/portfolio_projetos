@@ -8,7 +8,7 @@ Site pessoal de **Luiz Felipe Mendes**, físico (USP) e Cientista de Dados, com 
 
 - **Stack:** HTML, CSS e JavaScript puro (ES modules). Sem build, sem dependências, sem frameworks.
 - **Conteúdo centralizado:** todos os textos, projetos, experiências e competências ficam em `assets/js/data/`. Nenhuma informação importante está espalhada pelo código.
-- **Bilíngue:** cada texto tem versão `pt` e `en`. O idioma segue o navegador e pode ser trocado no botão PT/EN (a escolha fica salva). Também dá para forçar com `?lang=en`.
+- **Bilíngue:** cada texto tem versão `pt` e `en`. O site abre em inglês (`defaultLang` em `data/site.js`) e o visitante pode trocar no botão PT/EN (a escolha fica salva). Também dá para abrir direto em português com `?lang=pt`.
 - **Estudos de caso:** cada projeto abre em um modal com link próprio (`#/projeto/<slug>`), com Visão geral, Problema, Dados, Metodologia, Implementação, Resultados, Tecnologias e Repositório.
 - **Visuais leves:** gráficos e diagramas gerados em SVG/HTML a partir dos dados (sem bibliotecas de gráficos).
 - **Acessibilidade e desempenho:** HTML semântico, navegação por teclado, `prefers-reduced-motion`, contraste adequado, imagens WebP com `loading="lazy"`.
